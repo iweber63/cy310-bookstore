@@ -1,3 +1,11 @@
+CREATE TABLE IF NOT EXISTS Profile ( 
+
+	ProfileID varchar(10) PRIMARY KEY, 
+
+	Profile_Access varchar(10) 
+
+); 
+
 CREATE TABLE IF NOT EXISTS Account ( 
 
 AccountID INT AUTO_INCREMENT PRIMARY KEY, 
@@ -14,53 +22,7 @@ FOREIGN KEY (ProfileID) REFERENCES Profile(ProfileID)
 
 ); 
 
-CREATE TABLE IF NOT EXISTS Profile ( 
-
-	ProfileID varchar(10) PRIMARY KEY, 
-
-	Profile_Access varchar(10) 
-
-); 
-
-CREATE TABLE IF NOT EXISTS Txns ( 
-
-	TxnID INT AUTO_INCREMENT PRIMARY KEY, 
-
-	AccountID INT, 
-
-	BookID INT, 
-
-TxnAmount DECIMAL, 
-
-TxnDateTime DATETIME,  
-
-FOREIGN KEY (BookID) REFERENCES Books(BookID), 
-
-FOREIGN KEY (AccountID) REFERENCES Account(AccountID) 
-
-); 
-
-CREATE TABLE IF NOT EXISTS Wishlist ( 
-
-	AccountID INT, 
-
-	BookID INT 
-
-CREATE TABLE IF NOT EXISITS Books ( 
-
-	BookID INT AUTO_INCREMENT PRIMARY KEY, 
-
-	Title varchar(30), 
-
-	Price DECIMAL, 
-
-	Author varchar(30), 
-
-	PublisherID INT, 
-
-	FOREIGN KEY (PublisherID) REFERENCES Publisher(PublisherID) 
-
-); 
+ 
 
 CREATE TABLE IF NOT EXISTS Publisher ( 
 
@@ -79,5 +41,51 @@ CREATE TABLE IF NOT EXISTS Publisher (
 	Zip varchar(5), 
 
 	State varchar(2) 
+
+); 
+
+CREATE TABLE IF NOT EXISTS Books ( 
+
+	BookID INT AUTO_INCREMENT PRIMARY KEY, 
+
+	Title varchar(30), 
+
+	Price DECIMAL, 
+
+	Author varchar(30), 
+
+	PublisherID INT, 
+
+	FOREIGN KEY (PublisherID) REFERENCES Publisher(PublisherID) 
+
+); 
+
+CREATE TABLE IF NOT EXISTS Wishlist ( 
+
+	AccountID INT, 
+
+	BookID INT, 
+
+	FOREIGN KEY (AccountID) REFERENCES Account(AccountID), 
+
+	FOREIGN KEY (BookID) REFERENCES Books(BookID) 
+
+); 
+
+CREATE TABLE IF NOT EXISTS Txns ( 
+
+	TxnID INT AUTO_INCREMENT PRIMARY KEY, 
+
+	AccountID INT, 
+
+	BookID INT, 
+
+TxnAmount DECIMAL, 
+
+TxnDateTime DATETIME,  
+
+FOREIGN KEY (BookID) REFERENCES Books(BookID), 
+
+FOREIGN KEY (AccountID) REFERENCES Account(AccountID) 
 
 ); 
