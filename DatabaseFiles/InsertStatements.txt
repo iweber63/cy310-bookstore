@@ -19,3 +19,42 @@ VALUES
 ('Sally', 'sally@gmail.com', 'ShellsSeaShells'), 
 
 ('Dave', 'dave@hotmail.com', 'evaD'); 
+
+INSERT INTO Publisher (Name,Email,Phone,Address,City,Zip,State) 
+
+VALUES 
+
+('Books4Life','books@4life.com','1234567890','82 North Street','Cape Girardeau','63701','MO'), 
+
+('Penguin','penguin@antarctica.com','8305618295','910 Main Street','Saint Louis','63101','MO'), 
+
+('Booking', 'john@booking.com','2840391856','1First Street','Jefferson City ','65101','MO'), 
+
+('HarperCollins','harper@collins.com','2890433378','742 Broadway','New York City','10001','NY'); 
+
+ 
+
+ 
+INSERT INTO Books (Title, Price, Author, PublisherID)  
+
+VALUES 
+('To Kill a Mockingbird', 15.50, 'Harper Lee', 4), 
+('1984', 14.20, 'George Orwell', 2), 
+('Pride and Prejudice', 10.99, 'Jane Austen', 2), 
+('The Great Gatsby', 13.99, 'F. Scott Fitzgerald', 3), 
+('Moby-Dick', 12.49, 'Herman Melville', 1), 
+('The Catcher in the Rye', 14.39, 'J.D. Salinger', 1), 
+('The Hobbit', 16.20, 'J.R.R. Tolkien', 4), 
+('Brave New World', 15.10, 'Aldous Huxley', 4), 
+('Jane Eyre', 11.11, 'Charlotte Bronte', 2), 
+('Fahrenheit 451', 14.99, 'Ray Bradbury', 3), 
+('The Alchemist', 17.99, 'Paulo Coelho', 4), 
+('Dune', 18.49, 'Frank Herbert', 2), 
+('Frankenstein', 9.99, 'Mary Shelley', 1), 
+('The Road', 16.49, 'Cormac McCarthy', 3), 
+('Beloved', 17.79, 'Toni Morrison', 1), 
+('Slaughterhouse-Five', 15.30, 'Kurt Vonnegut', 3), 
+('Of Mice and Men', 10.20, 'John Steinbeck', 2), 
+('Wuthering Heights', 11.11, 'Emily Bronte', 1), 
+('The Handmaid''s Tale', 16.30, 'Margaret Atwood', 4), 
+('Catch-22', 15.20, 'Joseph Heller', 3); 
