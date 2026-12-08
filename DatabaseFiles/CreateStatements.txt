@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS Books (
 
 	Title varchar(30), 
 
-	Price DECIMAL, 
+	Price DECIMAL(6,2), 
 
 	Author varchar(30), 
 
@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS Txns (
 
 	BookID INT, 
 
-TxnAmount DECIMAL, 
+TxnAmount DECIMAL(8,2), 
 
 TxnDateTime DATETIME,  
 
