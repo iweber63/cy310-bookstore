@@ -1,0 +1,21 @@
+INSERT INTO Profile (ProfileID, Profile_Access)  
+
+VALUES  
+
+('ADMIN', ''), 
+
+('MANAG', ''), 
+
+('USER', ''); 
+
+INSERT INTO Account (Username, Email, Password) 
+
+VALUES 
+
+('Test', 'test@email.com', 'testPass'), 
+
+('John', 'john@outlook.com', 'I<3MyDog'), 
+
+('Sally', 'sally@gmail.com', 'ShellsSeaShells'), 
+
+('Dave', 'dave@hotmail.com', 'evaD'); 
