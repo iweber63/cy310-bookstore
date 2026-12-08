@@ -6,7 +6,7 @@ VALUES
 
 ('MANAG', 'FULL'),
 
-('USER', ''); 
+('USER', 'NONE'); 
 
 INSERT INTO Account (Username, Email, Password) 
 
