@@ -2,11 +2,9 @@ INSERT INTO Profile (ProfileID, Profile_Access)
 
 VALUES  
 
-('ADMIN', 'VIEWTXN'), 
+('ADMIN', 'VIEWTXN'),
 
-('MANAG', 'VIEWTXN'), 
-
-('MANAG', 'ADDBOOK'),
+('MANAG', 'FULL'),
 
 ('USER', ''); 
 
