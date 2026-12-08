@@ -1,0 +1,83 @@
+CREATE TABLE IF NOT EXISTS Account ( 
+
+AccountID INT AUTO_INCREMENT PRIMARY KEY, 
+
+Username varchar(20) NOT NULL UNIQUE, 
+
+Email varchar(20) NOT NULL, 
+
+Password varchar(20) NOT NULL, 
+
+ProfileID varchar(20) DEFAULT 'USER', 
+
+FOREIGN KEY (ProfileID) REFERENCES Profile(ProfileID) 
+
+); 
+
+CREATE TABLE IF NOT EXISTS Profile ( 
+
+	ProfileID varchar(10) PRIMARY KEY, 
+
+	Profile_Access varchar(10) 
+
+); 
+
+CREATE TABLE IF NOT EXISTS Txns ( 
+
+	TxnID INT AUTO_INCREMENT PRIMARY KEY, 
+
+	AccountID INT, 
+
+	BookID INT, 
+
+TxnAmount DECIMAL, 
+
+TxnDateTime DATETIME,  
+
+FOREIGN KEY (BookID) REFERENCES Books(BookID), 
+
+FOREIGN KEY (AccountID) REFERENCES Account(AccountID) 
+
+); 
+
+CREATE TABLE IF NOT EXISTS Wishlist ( 
+
+	AccountID INT, 
+
+	BookID INT 
+
+CREATE TABLE IF NOT EXISITS Books ( 
+
+	BookID INT AUTO_INCREMENT PRIMARY KEY, 
+
+	Title varchar(30), 
+
+	Price DECIMAL, 
+
+	Author varchar(30), 
+
+	PublisherID INT, 
+
+	FOREIGN KEY (PublisherID) REFERENCES Publisher(PublisherID) 
+
+); 
+
+CREATE TABLE IF NOT EXISTS Publisher ( 
+
+	PublisherID INT AUTO_INCREMENT PRIMARY KEY, 
+
+	Name varchar(30), 
+
+	Email varchar(30), 
+
+	Phone varchar(12), 
+
+	Address varchar(30), 
+
+	City varchar(20), 
+
+	Zip varchar(5), 
+
+	State varchar(2) 
+
+); 
