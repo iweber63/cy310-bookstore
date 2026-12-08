@@ -1,0 +1,39 @@
+-- Bookstore triggers
+DELIMITER //
+
+-- Takes book prices and dates only from the database, not application
+CREATE TRIGGER Txns_BeforeInsert BEFORE INSERT ON Txns
+FOR EACH ROW
+BEGIN
+    IF NEW.AccountID IS NULL OR NEW.BookID IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Account and book are required';
+    END IF;
+    SET NEW.TxnAmount = (SELECT Price FROM Books WHERE BookID = NEW.BookID);
+    IF NEW.TxnAmount IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Book not found or has no price';
+    END IF;
+    SET NEW.TxnDateTime = NOW();
+END//
+
+-- Removes the book from the purchaser's wish list when bought
+CREATE TRIGGER Txns_AfterInsert AFTER INSERT ON Txns
+FOR EACH ROW
+BEGIN
+    DELETE FROM Wishlist
+    WHERE AccountID = NEW.AccountID AND BookID = NEW.BookID;
+END//
+
+-- Refuses changes to transactions log
+CREATE TRIGGER Txns_BeforeUpdate BEFORE UPDATE ON Txns
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Transactions cannot be updated';
+END//
+ 
+CREATE TRIGGER Txns_BeforeDelete BEFORE DELETE ON Txns
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Transactions cannot be deleted';
+END//
+
+DELIMITER ;
