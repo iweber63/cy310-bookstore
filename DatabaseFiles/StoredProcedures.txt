@@ -1,0 +1,52 @@
+-- Creates a book inside of Books table
+CREATE PROCEDURE AddBook( 
+    IN p_Title VARCHAR(30), IN p_Price DECIMAL(10,2), IN p_Author VARCHAR(30), 
+    IN p_PublisherID INT, OUT p_BookID INT) 
+BEGIN 
+    IF p_Title IS NULL OR TRIM(p_Title) = '' THEN 
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Title is required'; 
+    END IF; 
+    IF p_Price IS NULL OR p_Price < 0 OR p_Price > 9999.99 THEN 
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Price must be between 0 and 9999.99'; 
+    END IF; 
+    IF NOT EXISTS (SELECT 1 FROM Publisher WHERE PublisherID = p_PublisherID) THEN 
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Publisher does not exist'; 
+    END IF;
+
+    INSERT INTO Books (Title, Price, Author, PublisherID) 
+    VALUES (TRIM(p_Title), p_Price, TRIM(p_Author), p_PublisherID); 
+    SET p_BookID = LAST_INSERT_ID(); 
+END//
+
+-- Creates a publisher inside of Publisher table
+CREATE PROCEDURE AddPublisher( 
+    IN p_Name VARCHAR(30), IN p_Email VARCHAR(30), IN p_Phone VARCHAR(12), 
+    IN p_Address VARCHAR(30), IN p_City VARCHAR(20), IN p_Zip VARCHAR(5), 
+    IN p_State VARCHAR(2), OUT p_PublisherID INT) 
+BEGIN 
+    IF p_Name IS NULL OR TRIM(p_Name) = '' THEN 
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Publisher name is required'; 
+    END IF; 
+  
+    INSERT INTO Publisher (Name, Email, Phone, Address, City, Zip, State) 
+    VALUES (TRIM(p_Name), p_Email, p_Phone, p_Address, p_City, p_Zip, UPPER(p_State)); 
+  
+    SET p_PublisherID = LAST_INSERT_ID(); 
+END//
+
+-- Creates an account inside of Account table
+CREATE PROCEDURE AddAccount( 
+    IN p_Username VARCHAR(20), IN p_Email VARCHAR(20), 
+    IN p_Password VARCHAR(20), OUT p_AccountID INT) 
+BEGIN 
+    IF COALESCE(TRIM(p_Username), '') = '' OR COALESCE(TRIM(p_Email), '') = '' 
+       OR COALESCE(p_Password, '') = '' THEN 
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Username, email and password are required'; 
+    END IF; 
+  
+    -- A duplicate username is rejected by the UNIQUE constraint 
+    INSERT INTO Account (Username, Email, Password) 
+    VALUES (TRIM(p_Username), TRIM(p_Email), p_Password); 
+  
+    SET p_AccountID = LAST_INSERT_ID(); 
+END//
