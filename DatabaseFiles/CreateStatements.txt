@@ -16,7 +16,7 @@ Email varchar(20) NOT NULL,
 
 Password varchar(20) NOT NULL, 
 
-ProfileID varchar(20) DEFAULT 'USER', 
+ProfileID varchar(10) DEFAULT 'USER', 
 
 FOREIGN KEY (ProfileID) REFERENCES Profile(ProfileID) 
 
