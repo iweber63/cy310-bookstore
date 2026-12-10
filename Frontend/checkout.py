@@ -1,0 +1,59 @@
+import tkinter as tk
+from cart import cart
+
+root = tk.Tk()
+
+root.configure(bg="white")
+root.title("Checkout")
+
+label = tk.Label(root, text="Cart", bg="white")
+label.grid(column = 1, row = 0)
+
+listbox = tk.Listbox(root,height=len(cart))
+listbox.grid(column = 1, row = 1)
+
+for item in cart:
+    listbox.insert(tk.END, item)
+
+
+price = tk.Text(root, height=1, width=15)
+price.grid(column=1, row=2)
+
+price.insert("1.0", "Price: ")
+price.configure(state="disabled")
+
+browse = tk.Button(root, text="Browse Books")
+browse.grid(column = 0, row = 12, padx= 10, pady=10)
+logout = tk.Button(root, text="Logout")
+logout.grid(column = 2, row = 12, padx= 10, pady=10)
+
+def add_placeholder(widget, prompt):
+    widget.insert("1.0", prompt)
+    widget.config(fg="gray")
+
+    def on_key(event):
+        if widget.get("1.0", "end-1c") == prompt:
+            widget.delete("1.0", tk.END)
+            widget.config(fg="black")
+
+    widget.bind("<KeyPress>", on_key)
+                
+text_box = tk.Text(root, height=1, width=30)
+text_box.grid(row=7, column=1)
+add_placeholder(text_box, "Enter card number")
+
+expire = tk.Text(root, height=1, width=15)
+expire.grid(row=8, column=1)
+add_placeholder(expire, "Expiration date")
+
+code = tk.Text(root, height=1, width=15)
+code.grid(row=9, column=1)
+add_placeholder(code, "Security code")
+#This exists soley to create space between buttons
+filler = tk.Label(root, text="", bg="white")
+filler.grid(column = 1, row = 10)
+filler1 = tk.Label(root, text="", bg="white")
+filler1.grid(column = 1, row = 3)
+
+
+root.mainloop()
