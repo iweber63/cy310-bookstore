@@ -5,24 +5,24 @@ from tkinter import messagebox
 BOOKS = [
     {
         "title": "The Great Gatsby",
-        "publisher": "Scribner",
-        "author": "F. Scott Fitzgerald",
-        "BookId": "BK-101",
         "price": "$10.99",
+        "author": "F. Scott Fitzgerald",
+        "publisher": "Scribner",
+        "BookId": "BK-101",
     },
     {
         "title": "1984",
-        "publisher": "Secker & Warburg",
-        "author": "George Orwell",
-        "BookId": "BK-102",
         "price": "$9.99",
+        "author": "George Orwell",
+        "publisher": "Secker & Warburg",
+        "BookId": "BK-102",
     },
     {
         "title": "To Kill a Mockingbird",
-        "publisher": "J.B. Lippincott & Co.",
-        "author": "Harper Lee",
-        "BookId": "BK-103",
         "price": "$12.50",
+        "author": "Harper Lee",
+        "publisher": "J.B. Lippincott & Co.",
+        "BookId": "BK-103",
     },
 ]
 
@@ -55,15 +55,15 @@ class BookStoreApp:
 
     def show_details_page(self):
         # Check if an item is selected in the listbox
-        selected_indices = self.listbox.curselection()
-        if not selected_indices:
+        selected_indexes = self.listbox.curselection()
+        if not selected_indexes:
             messagebox.showwarning(
                 "No Selection", "Please select a book from the list first."
             )
             return
 
         # Get the selected book's dictionary
-        index = selected_indices[0]
+        index = selected_indexes[0]
         selected_book = self.filtered_books[index]
 
         # Update the labels on the description page
@@ -83,7 +83,7 @@ class BookStoreApp:
         self.details_frame.pack(fill=tk.BOTH, expand=True)
 
     def logout(self):
-        # Placeholder for logout logic (e.g., returning to a login screen)
+        #Logout placeholder
         messagebox.showinfo("Logged Out", "You have been logged out.")
         # Reset search and return to main view (or close app with self.root.destroy())
         self.search_var.set("")
