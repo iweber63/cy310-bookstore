@@ -1,15 +1,15 @@
 import tkinter as tk
 
-def show_cart(root, cart, on_logout, on_checkout):
+def show_cart(root, cart, on_logout, on_checkout, on_browse):
 
     label = tk.Label(root, text="Double click to remove from cart.", bg="white")
     label.grid(column = 1, row = 0)
 
-    listbox = tk.Listbox(root,height=max(1, len(cart)))
+    listbox = tk.Listbox(root,height=max(1, len(cart)), width=40)
     listbox.grid(column = 1, row = 1)
 
     for item in cart:
-        listbox.insert(tk.END, item)
+        listbox.insert(tk.END, f"{item[0]} - {item[4]}")
 
 
     def remove(event):
@@ -36,7 +36,7 @@ def show_cart(root, cart, on_logout, on_checkout):
     label = tk.Label(root, text="", bg="white")
     label.grid(column = 1, row = 7)
 
-    browse = tk.Button(root, text="Browse Books")
+    browse = tk.Button(root, text="Browse Books", command=on_browse)
     browse.grid(column = 0, row = 8, padx= 10, pady=10)
     logout = tk.Button(root, text="Logout", command=on_logout)
     logout.grid(column = 2, row = 8, padx= 10, pady=10)

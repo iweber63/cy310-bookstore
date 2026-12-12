@@ -1,23 +1,30 @@
 import tkinter as tk
+from decimal import Decimal
 
-def show_checkout(root, cart, on_logout): 
+def show_checkout(root, cart, on_logout, on_browse): 
     label = tk.Label(root, text="Cart", bg="white")
     label.grid(column = 1, row = 0)
 
-    listbox = tk.Listbox(root,height=len(cart))
-    listbox.grid(column = 1, row = 1)
+    listbox = tk.Listbox(root, height=max(1, len(cart)), width=40)
+    listbox.grid(column=1, row=1)
 
     for item in cart:
-        listbox.insert(tk.END, item)
+        listbox.insert(tk.END, f"{item[0]} - {item[4]}")
 
 
     price = tk.Text(root, height=1, width=15)
     price.grid(column=1, row=2)
 
-    price.insert("1.0", "Price: ")
+    total = Decimal("0.00")
+
+    for item in cart:
+        book_price = Decimal(item[4].replace("$", ""))
+        total += book_price
+
+    price.insert("1.0", f"Price: ${total:.2f}")
     price.configure(state="disabled")
 
-    browse = tk.Button(root, text="Browse Books")
+    browse = tk.Button(root, text="Browse Books", command=on_browse)
     browse.grid(column = 0, row = 12, padx= 10, pady=10)
     logout = tk.Button(root, text="Logout", command=on_logout)
     logout.grid(column = 2, row = 12, padx= 10, pady=10)

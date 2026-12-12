@@ -9,15 +9,15 @@ def show_login(root, on_browse):
     label.grid(column=1, row = 1)
 
     user_label = tk.Label(root, text="Username:", bg="white")
-    user_label.grid(column=0, row = 2, padx = 15)
+    user_label.grid(column=0, row=2, padx=15)
 
-    user = tk.Text(root, height=1, width=15)
-    user.grid(column=1, row = 2)
+    user = tk.Entry(root, width=20)
+    user.grid(column=1, row=2, padx=15)
 
     word_label = tk.Label(root, text="Password:", bg="white")
-    word_label.grid(column=0, row=3)
+    word_label.grid(column=0, row=3, padx=15)
 
-    word = tk.Entry(root, width=15, show='*')
+    word = tk.Entry(root, width=20, show='*')
     word.grid(column = 1,row=3, padx = 15)
 
     login = tk.Button(root, text="Login")
