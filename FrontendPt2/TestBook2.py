@@ -5,10 +5,9 @@ from tkinter import messagebox
 class BookStoreApp:
     def __init__(self, root, books=None):
         self.root = root
-        self.root.title("Bookstore App")
+        self.root.title("Bookstore")
         self.root.geometry("350x420")
 
-        # Each book entry is expected as: (title, publisher, author, book_id, price)
         self.books = books if books is not None else []
         self.filtered_books = []
         self.current_book = None
@@ -30,14 +29,11 @@ class BookStoreApp:
         self.search_entry.focus()
 
     def show_details_page(self):
-        selected_indices = self.listbox.curselection()
-        if not selected_indices:
-            messagebox.showwarning(
-                "No Selection", "Please select a book from the list first."
-            )
+        selected_indexes = self.listbox.curselection()
+        if not selected_indexes:
             return
 
-        index = selected_indices[0]
+        index = selected_indexes[0]
         selected_book = self.filtered_books[index]
         title, publisher, author, book_id, price = selected_book
 
@@ -53,14 +49,14 @@ class BookStoreApp:
         self.details_frame.pack(fill=tk.BOTH, expand=True)
 
     def logout(self):
-        messagebox.showinfo("Logged Out", "You have been logged out.")
         self.search_var.set("")
         self.show_search_page()
 
     def setup_search_page(self):
         top_bar = tk.Frame(self.search_frame)
         top_bar.pack(fill=tk.X, padx=10, pady=(10, 0))
-        tk.Button(top_bar, text="Log Out", command=self.logout).pack(side=tk.RIGHT)
+        tk.Button(top_bar, text="Logout", command=self.logout).pack(side=tk.RIGHT)
+        tk.Button(top_bar, text="Cart", command=self.logout).pack(side=tk.LEFT)
 
         self.search_var = tk.StringVar()
         self.search_var.trace_add("write", self.update_list)
@@ -93,7 +89,7 @@ class BookStoreApp:
     def setup_details_page(self):
         top_bar = tk.Frame(self.details_frame)
         top_bar.pack(fill=tk.X, padx=10, pady=10)
-        tk.Button(top_bar, text="<- Back", command=self.show_search_page).pack(
+        tk.Button(top_bar, text="Back", command=self.show_search_page).pack(
             side=tk.LEFT
         )
         tk.Button(top_bar, text="Logout", command=self.logout).pack(side=tk.RIGHT)
@@ -114,7 +110,7 @@ class BookStoreApp:
 
         cart_btn = tk.Button(
             self.details_frame,
-            text="Add To Cart",
+            text="Add to Cart",
             command=self.cart,
         )
         cart_btn.pack(fill=tk.X, padx=20, pady=20)
@@ -124,8 +120,8 @@ class BookStoreApp:
             return
         title, _, _, _, price = self.current_book
         messagebox.showinfo(
-            "Checkout",
-            f"Proceeding to checkout for:\n{title} ({price})",
+            "Cart",
+            f"Added {title} to Cart",
         )
 
 
