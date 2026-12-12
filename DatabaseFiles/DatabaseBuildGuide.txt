@@ -1,0 +1,2 @@
+Building database = Create Tables -> Insert Statements -> Triggers -> Stored Procedures 
+(If triggers are loaded before, all faked data in insert statements gets incorrect date)
