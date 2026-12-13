@@ -14,7 +14,7 @@ Username varchar(20) NOT NULL UNIQUE,
 
 Email varchar(20) NOT NULL, 
 
-Password varchar(20) NOT NULL, 
+Password varchar(255) NOT NULL, 
 
 ProfileID varchar(10) DEFAULT 'USER', 
 
