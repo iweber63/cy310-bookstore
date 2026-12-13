@@ -1,59 +1,132 @@
+
 import tkinter as tk
+from tkinter import messagebox
 from decimal import Decimal
 
-def show_checkout(root, cart, on_logout, on_browse): 
-    label = tk.Label(root, text="Cart", bg="white")
-    label.grid(column = 1, row = 0)
-
-    listbox = tk.Listbox(root, height=max(1, len(cart)), width=40)
-    listbox.grid(column=1, row=1)
-
-    for item in cart:
-        listbox.insert(tk.END, f"{item[0]} - {item[4]}")
+from Backend.transactions import create_transactions
 
 
-    price = tk.Text(root, height=1, width=15)
-    price.grid(column=1, row=2)
+def show_checkout(root, cart, current_user, on_browse, on_logout):
+
+    root.configure(bg="white")
+
+    if not current_user:
+        messagebox.showerror("Error", "You must be logged in.")
+        on_logout()
+        return
+
+    label = tk.Label(
+        root,
+        text="Checkout",
+        bg="white",
+        font=("Arial", 16, "bold")
+    )
+    label.grid(row=0, column=1, pady=10)
+
+    if not cart:
+        tk.Label(
+            root,
+            text="Your cart is empty.",
+            bg="white"
+        ).grid(row=1, column=1)
+
+    listbox = tk.Listbox(
+        root,
+        height=max(1, len(cart)),
+        width=45
+    )
+    listbox.grid(row=1, column=1, padx=10, pady=10)
 
     total = Decimal("0.00")
 
     for item in cart:
-        book_price = Decimal(item[4].replace("$", ""))
-        total += book_price
+        title = item[0]
+        price = Decimal(str(item[4]).replace("$", ""))
 
-    price.insert("1.0", f"Price: ${total:.2f}")
-    price.configure(state="disabled")
+        total += price
 
-    browse = tk.Button(root, text="Browse Books", command=on_browse)
-    browse.grid(column = 0, row = 12, padx= 10, pady=10)
-    logout = tk.Button(root, text="Logout", command=on_logout)
-    logout.grid(column = 2, row = 12, padx= 10, pady=10)
+        listbox.insert(
+            tk.END,
+            f"{title} - ${price:.2f}"
+        )
 
-    def add_placeholder(widget, prompt):
-        widget.insert("1.0", prompt)
-        widget.config(fg="gray")
+    price_label = tk.Label(
+        root,
+        text=f"Total: ${total:.2f}",
+        bg="white",
+        font=("Arial", 12, "bold")
+    )
+    price_label.grid(row=2, column=1, pady=10)
 
-        def on_key(event):
-            if widget.get("1.0", "end-1c") == prompt:
-                widget.delete("1.0", tk.END)
-                widget.config(fg="black")
+    def complete_purchase():
 
-        widget.bind("<KeyPress>", on_key)
-                    
-    text_box = tk.Text(root, height=1, width=30)
-    text_box.grid(row=7, column=1)
-    add_placeholder(text_box, "Enter card number")
+        if not cart:
+            messagebox.showwarning(
+                "Empty Cart",
+                "There are no books to purchase."
+            )
+            return
 
-    expire = tk.Text(root, height=1, width=15)
-    expire.grid(row=8, column=1)
-    add_placeholder(expire, "Expiration date")
+        account_id = current_user.get("account_id")
 
-    code = tk.Text(root, height=1, width=15)
-    code.grid(row=9, column=1)
-    add_placeholder(code, "Security code")
-    #This exists soley to create space between buttons
-    filler = tk.Label(root, text="", bg="white")
-    filler.grid(column = 1, row = 10)
-    filler1 = tk.Label(root, text="", bg="white")
-    filler1.grid(column = 1, row = 3)
+        if not account_id:
+            messagebox.showerror(
+                "Error",
+                "Unable to identify your account."
+            )
+            return
 
+        book_ids = [item[3] for item in cart]
+
+        confirmed = messagebox.askyesno(
+            "Confirm Purchase",
+            f"Purchase {len(book_ids)} book(s) "
+            f"for ${total:.2f}?"
+        )
+
+        if not confirmed:
+            return
+
+        success = create_transactions(
+            account_id,
+            book_ids
+        )
+
+        if success:
+            cart.clear()
+
+            messagebox.showinfo(
+                "Purchase Successful",
+                "Your purchase was completed successfully!"
+            )
+
+            on_browse()
+
+        else:
+            messagebox.showerror(
+                "Purchase Failed",
+                "Your purchase could not be completed. "
+                "Your cart has been preserved."
+            )
+
+    checkout_button = tk.Button(
+        root,
+        text="Confirm Purchase",
+        width=20,
+        command=complete_purchase
+    )
+    checkout_button.grid(row=4, column=1, pady=15)
+
+    browse = tk.Button(
+        root,
+        text="Continue Browsing",
+        command=on_browse
+    )
+    browse.grid(row=12, column=0, padx=10, pady=10)
+
+    logout = tk.Button(
+        root,
+        text="Logout",
+        command=on_logout
+    )
+    logout.grid(row=12, column=2, padx=10, pady=10)
