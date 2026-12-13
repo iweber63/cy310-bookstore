@@ -15,7 +15,7 @@ These changes were tested against [`Backend-Workingdev` at `e8c9de2`](https://gi
 | `DatabaseFiles/MigratePasswordColumn.txt` | Add an explicit migration to widen `Account.Password` on databases that already have the old column. The migration leaves existing password values as-is. |
 | `.env.example`, `.gitignore`, and `NeededMySQLCommands for application connection.txt` | Omit the tracked `.env` from this copy, provide a blank-password template, and rename `gitignore` to `.gitignore` so it applies. The MySQL setup script creates the loopback app account with a generated password and the same table privileges as before. |
 | `VisualStudioPythonTerminalCommands.txt` | Document `bcrypt` alongside `mysql-connector-python` and `python-dotenv`. |
-| `Launch Bookstore.cmd` | Start `main.py` from the app folder and keep the console open if startup fails. Use the project’s `.venv` when present and otherwise use an installed Python. |
+| `Launch Bookstore.pyw` | Start `main.py` from the app folder without a console window and show a dialog if startup fails. Use the project’s `.venv` when present and otherwise use an installed Python. |
 
 ## Start with a fresh local database
 
@@ -34,7 +34,7 @@ These changes were tested against [`Backend-Workingdev` at `e8c9de2`](https://gi
    WHERE Username = '<seed username>' AND Password = '!disabled';
    ```
 
-5. Double-click `Launch Bookstore.cmd` or run `python main.py`. The launcher was smoke-tested on 64-bit Windows with Python 3.12. Signing in and checking out use the local MySQL setup above.
+5. Double-click `Launch Bookstore.pyw` or run `python main.py`. The launcher was smoke-tested on 64-bit Windows with Python 3.12. Signing in and checking out use the local MySQL setup above.
 
 ## Upgrade an existing local database
 
