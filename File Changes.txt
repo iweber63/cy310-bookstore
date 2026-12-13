@@ -1,0 +1,89 @@
+BOOKSTORE FILE CHANGES
+Backend-Revised at b80f271, compared with Backend-Workingdev at e8c9de2.
+Line numbers refer to Backend-Revised unless marked as old lines.
+
+LOGIN
+
+Backend/authentication.py
+  Lines 3 and 8-11 - Add a separate error for a database problem.
+  Lines 31, 35 and 40-41 - Let the login screen ask for that error
+    when the database connection fails.
+  Lines 70 and 72-73 - Report a failed account lookup as a database problem.
+
+Frontend/login.py
+  Line 5 - Import the separate database error.
+  Line 33 - Clear the password box when the user submits the form.
+  Lines 42-49 - Show a database-unavailable message when MySQL cannot
+    check the login.
+
+CHECKOUT
+
+Backend/transactions.py
+  Lines 5-11 - Let checkout pass in the prices the customer confirmed
+    and receive updated prices if they change.
+  Line 16 - Read the book IDs once at the start of checkout.
+  Lines 20-24 - Check there is one confirmed price per book.
+  Lines 45 and 48-59 - Read each new purchase record before saving.
+    Reject the purchase if its price or timestamp is missing, or if a
+    saved price would differ from the price the customer confirmed.
+  Lines 64-66 - Undo the whole purchase when a price changes.
+
+Frontend/checkout.py
+  Line 6 - Import the price-change error.
+  Old lines 40-52 and 55, new lines 47-57 and 59 - Move the price and
+    total display into code that can refresh while checkout stays open.
+  Lines 88-97 - If a price changes, keep the cart, show the new total,
+    and ask the customer to confirm again.
+
+DATABASE AND SETUP
+
+DatabaseFiles/InsertStatements.txt
+  Lines 11, 16, 18, 20 and 22 - Remove the malformed SQL comment and
+    the exposed demo passwords. The four demo accounts start disabled.
+
+DatabaseFiles/StoredProcedures.txt
+  Line 40 - Allow the old AddAccount procedure to be replaced.
+  Lines 43, 46-47, 49-52 and 56 - Accept and store a bcrypt password
+    hash, which is the protected form of a password, and reject plaintext.
+
+DatabaseFiles/MigratePasswordColumn.txt
+  Line 1 - Widen the existing password column to fit bcrypt hashes.
+
+.env
+  Old lines 1-5 - Remove the file that contained the MySQL password.
+    Earlier Git commits still contain the original file.
+
+.env.example
+  Lines 1-5 - Add a settings template with the password left blank.
+
+gitignore renamed to .gitignore
+  Lines 1-12 - Keep the same rules under the filename Git recognizes.
+    Line 9 keeps a local .env file out of future commits.
+
+NeededMySQLCommands for application connection.txt
+  Lines 1-8 - Generate a fresh password for the local MySQL app account
+    and grant the same database permissions using the local database name.
+  Line 10 - Explain where to put the generated password.
+
+VisualStudioPythonTerminalCommands.txt
+  Line 3 replaces old lines 3-5 - List all three Python dependencies,
+    including the missing bcrypt package, in one install command.
+  Line 7 - Keep the same startup note with a Windows line ending.
+
+WINDOWS LAUNCHER AND NOTES
+
+Launch Bookstore.pyw
+  Lines 1-38 - Add the windowed launcher. Lines 9-26 locate and start
+    main.py, using the local Python environment or bundled packages.
+    Lines 29-38 show a dialog if startup fails.
+
+Launch Bookstore.cmd
+  Old lines 1-26 in commit 6dd47e7 - Remove the temporary batch launcher
+    when the .pyw launcher takes its place.
+
+CHANGES.md
+  Lines 1-52 - Add the change summary, setup instructions, password
+    column upgrade steps, and verification results.
+
+Downloads only
+  Open Bookstore.lnk - Windows shortcut that opens the .pyw launcher.
