@@ -1,7 +1,8 @@
 import tkinter as tk
 from tkinter import messagebox
+from Backend.books import get_all_books
 
-TEMP_BOOKS = [
+"""TEMP_BOOKS = [
         ("The Great Gatsby", "Scribner", "F. Scott Fitzgerald", "BK-101", "$10.99"),
         ("1984", "Secker & Warburg", "George Orwell", "BK-102", "$9.99"),
         ("To Kill a Mockingbird", "J.B. Lippincott & Co.", "Harper Lee", "BK-103", "$12.50"),
@@ -10,17 +11,18 @@ TEMP_BOOKS = [
         ("The Hobbit", "George Allen & Unwin", "J.R.R. Tolkien", "BK-106", "$11.25"),
         ("Fahrenheit 451", "Ballantine Books", "Ray Bradbury", "BK-107", "$10.49"),
         ("Brave New World", "Chatto & Windus", "Aldous Huxley", "BK-108", "$11.99"),
-    ]
+    ]"""
 
 class BookStoreApp:
-    def __init__(self, root, books, cart, on_logout, on_cart):
+    def __init__(self, root, cart, user, on_logout, on_cart):
         self.root = root
         self.shared_cart = cart
         self.on_logout = on_logout
         self.on_cart = on_cart
 
         # Each book entry is expected as: (title, publisher, author, book_id, price)
-        self.books = books if books is not None else []
+        self.books = get_all_books()
+        self.user = user
         self.filtered_books = []
         self.current_book = None
 
@@ -141,4 +143,8 @@ class BookStoreApp:
         "Cart",
         f"{title} has been added to your cart."
         )
+
+    def refresh_books(self):
+        self.books = get_all_books()
+        self.update_list()
 
