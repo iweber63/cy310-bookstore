@@ -1,7 +1,12 @@
 
 import bcrypt
+from mysql.connector import Error
 
 from Backend.database import get_connection, close_connection
+
+
+class AuthenticationUnavailable(Exception):
+    """The account database could not complete the login check."""
 
 
 def hash_password(password):
@@ -23,14 +28,17 @@ def verify_password(password, password_hash):
         return False
 
 
-def authenticate_user(username, password):
+def authenticate_user(username, password, *, report_database_errors=False):
     """
     Authenticate a user.
     Returns account information on success, otherwise None.
+    With report_database_errors, a database failure raises AuthenticationUnavailable.
     """
     connection = get_connection()
 
     if not connection:
+        if report_database_errors:
+            raise AuthenticationUnavailable
         return None
 
     cursor = None
@@ -59,8 +67,10 @@ def authenticate_user(username, password):
             "profile": account["ProfileID"]
         }
 
-    except Exception as e:
+    except Error as e:
         print(f"Authentication error: {e}")
+        if report_database_errors:
+            raise AuthenticationUnavailable from e
         return None
 
     finally:

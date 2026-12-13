@@ -1,10 +1,10 @@
-CREATE USER 'bookstore_app'@'localhost' IDENTIFIED BY 'ThisBookStoreRocks';
-grant select on [database name].Account to 'bookstore_app'@'localhost';
-grant select on [database name].Books to 'bookstore_app'@'localhost';
-grant select on [database name].Profile to 'bookstore_app'@'localhost';
-grant select on [database name].Publisher to 'bookstore_app'@'localhost';
-grant select on [database name].Txns to 'bookstore_app'@'localhost';
-grant select on [database name].Wishlist to 'bookstore_app'@'localhost';
-grant insert on [database name].Txns to 'bookstore_app'@'localhost';
+CREATE USER 'bookstore_app'@'127.0.0.1' IDENTIFIED BY RANDOM PASSWORD;
+grant select on cy310.Account to 'bookstore_app'@'127.0.0.1';
+grant select on cy310.Books to 'bookstore_app'@'127.0.0.1';
+grant select on cy310.Profile to 'bookstore_app'@'127.0.0.1';
+grant select on cy310.Publisher to 'bookstore_app'@'127.0.0.1';
+grant select on cy310.Txns to 'bookstore_app'@'127.0.0.1';
+grant select on cy310.Wishlist to 'bookstore_app'@'127.0.0.1';
+grant insert on cy310.Txns to 'bookstore_app'@'127.0.0.1';
 
---You will also need to change DB_NAME from cy310 to your db name in the .env file
+-- Copy the generated password into your private .env file.

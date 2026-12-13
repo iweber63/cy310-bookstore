@@ -8,17 +8,18 @@ VALUES
 
 ('USER', 'NONE'); 
 
+-- Set unique local password hashes before using the seeded accounts.
 INSERT INTO Account (Username, Email, Password) 
 
 VALUES 
 
-('Test', 'test@email.com', '$2b$12$YNzQjLC6uCU2lKNN9Ju.yO4EqE86av.VJlukeQqflM9aWQxFVuKxC'), --testPass
+('Test', 'test@email.com', '!disabled'),
 
-('John', 'john@outlook.com', '$2b$12$JbG8iV.1l5xc7bdhjVSRX.w4iCRE.8UcpcZLyeDSEwneSAvjVw80y'), -- I<3MyDog
+('John', 'john@outlook.com', '!disabled'),
 
-('Sally', 'sally@gmail.com', '$2b$12$uWFoCU7UDkbZz0qwrTAEb.pvrYJB8N7o6pTDaQIJ5F2J20yhslYPG'), -- ShellsSeaShells
+('Sally', 'sally@gmail.com', '!disabled'),
 
-('Dave', 'dave@hotmail.com', '$2b$12$rAgnjEfWOgAOUZHLGyvkUuoRDdH9RhcFwN.ws91U4OupjML/BmZLG');-- evaD
+('Dave', 'dave@hotmail.com', '!disabled');
 
 INSERT INTO Publisher (Name,Email,Phone,Address,City,Zip,State) 
 

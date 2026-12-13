@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import messagebox
 from decimal import Decimal
 
-from Backend.transactions import create_transactions
+from Backend.transactions import CheckoutPriceChanged, create_transactions
 
 
 def show_checkout(root, cart, current_user, on_browse, on_logout):
@@ -37,28 +37,26 @@ def show_checkout(root, cart, current_user, on_browse, on_logout):
     )
     listbox.grid(row=1, column=1, padx=10, pady=10)
 
-    total = Decimal("0.00")
-
-    for item in cart:
-        title = item[0]
-        price = Decimal(str(item[4]).replace("$", ""))
-
-        total += price
-
-        listbox.insert(
-            tk.END,
-            f"{title} - ${price:.2f}"
-        )
-
     price_label = tk.Label(
         root,
-        text=f"Total: ${total:.2f}",
         bg="white",
         font=("Arial", 12, "bold")
     )
     price_label.grid(row=2, column=1, pady=10)
 
+    def refresh_prices():
+        prices = [Decimal(str(item[4]).replace("$", "")) for item in cart]
+        total = sum(prices, Decimal("0.00"))
+        listbox.delete(0, tk.END)
+        for item, price in zip(cart, prices):
+            listbox.insert(tk.END, f"{item[0]} - ${price:.2f}")
+        price_label.configure(text=f"Total: ${total:.2f}")
+        return prices, total
+
+    prices, total = refresh_prices()
+
     def complete_purchase():
+        nonlocal prices, total
 
         if not cart:
             messagebox.showwarning(
@@ -87,10 +85,16 @@ def show_checkout(root, cart, current_user, on_browse, on_logout):
         if not confirmed:
             return
 
-        success = create_transactions(
-            account_id,
-            book_ids
-        )
+        try:
+            success = create_transactions(account_id, book_ids, expected_prices=prices)
+        except CheckoutPriceChanged as error:
+            cart[:] = [(*item[:4], price) for item, price in zip(cart, error.prices)]
+            prices, total = refresh_prices()
+            messagebox.showwarning(
+                "Prices Changed",
+                "Review the updated total and confirm again if you still want to buy these books."
+            )
+            return
 
         if success:
             cart.clear()

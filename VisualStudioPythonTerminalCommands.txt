@@ -1,8 +1,6 @@
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install mysql-connector-python
-python -m pip install dotenv
-(^ this is just what I needed, if the terminal says 'No module named [module]', run python -m pip install [module])
+python -m pip install mysql-connector-python python-dotenv bcrypt
 python -m Backend.database
 
 python main.py

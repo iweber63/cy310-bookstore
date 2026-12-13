@@ -2,7 +2,7 @@
 import tkinter as tk
 from tkinter import messagebox
 
-from Backend.authentication import authenticate_user
+from Backend.authentication import AuthenticationUnavailable, authenticate_user
 
 
 def show_login(root, on_login):
@@ -30,6 +30,7 @@ def show_login(root, on_login):
     def login():
         username = user.get().strip()
         password = word.get()
+        word.delete(0, tk.END)
 
         if not username or not password:
             messagebox.showwarning(
@@ -38,7 +39,14 @@ def show_login(root, on_login):
             )
             return
 
-        account = authenticate_user(username, password)
+        try:
+            account = authenticate_user(username, password, report_database_errors=True)
+        except AuthenticationUnavailable:
+            messagebox.showerror(
+                "Login Unavailable",
+                "Could not connect to the account database. Try again when it is available."
+            )
+            return
 
         if account:
             on_login(account)

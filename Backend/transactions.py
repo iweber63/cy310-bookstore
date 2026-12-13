@@ -2,13 +2,25 @@
 from Backend.database import get_connection, close_connection
 
 
-def create_transactions(account_id, book_ids):
+class CheckoutPriceChanged(Exception):
+    def __init__(self, prices):
+        super().__init__("One or more book prices changed")
+        self.prices = prices
+
+
+def create_transactions(account_id, book_ids, *, expected_prices=None):
 
     if not isinstance(account_id, int) or account_id <= 0:
         return False
 
+    book_ids = tuple(book_ids or ())
     if not book_ids:
         return False
+
+    if expected_prices is not None:
+        expected_prices = tuple(expected_prices)
+        if len(expected_prices) != len(book_ids):
+            return False
 
     if any(not isinstance(book_id, int) or book_id <= 0
            for book_id in book_ids):
@@ -30,12 +42,28 @@ def create_transactions(account_id, book_ids):
             VALUES (%s, %s)
         """
 
+        recorded_prices = []
         for book_id in book_ids:
             cursor.execute(query, (account_id, book_id))
+            transaction_id = cursor.lastrowid
+            cursor.execute(
+                "SELECT TxnAmount, TxnDateTime FROM Txns WHERE TxnID = %s",
+                (transaction_id,)
+            )
+            transaction = cursor.fetchone()
+            if transaction is None or any(value is None for value in transaction):
+                raise ValueError("Transaction amount or timestamp is missing. Check the transaction triggers.")
+            recorded_prices.append(transaction[0])
+
+        if expected_prices is not None and tuple(recorded_prices) != expected_prices:
+            raise CheckoutPriceChanged(recorded_prices)
 
         connection.commit()
         return True
 
+    except CheckoutPriceChanged:
+        connection.rollback()
+        raise
     except Exception as e:
         connection.rollback()
         print(f"Purchase failed: {e}")
