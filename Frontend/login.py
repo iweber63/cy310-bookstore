@@ -1,37 +1,66 @@
+
 import tkinter as tk
+from tkinter import messagebox
 
-root = tk.Tk()
+from Backend.authentication import AuthenticationUnavailable, authenticate_user
 
-root.configure(bg="white")
-root.title("Login")
 
-filler = tk.Label(root, text="", bg="white")
-filler.grid(column = 1, row = 0)
+def show_login(root, on_login):
 
-label = tk.Label(root, text="Login", bg="white")
-label.grid(column=1, row = 1)
+    root.configure(bg="white")
 
-user_label = tk.Label(root, text="Username:", bg="white")
-user_label.grid(column=0, row = 2, padx = 15)
+    tk.Label(
+        root, text="Login", bg="white"
+    ).grid(row=1, column=1, pady=10)
 
-user = tk.Text(root, height=1, width=15)
-user.grid(column=1, row = 2)
+    tk.Label(
+        root, text="Username:", bg="white"
+    ).grid(row=2, column=0, padx=15)
 
-word_label = tk.Label(root, text="Password:", bg="white")
-word_label.grid(column=0, row=3)
+    user = tk.Entry(root, width=20)
+    user.grid(row=2, column=1, padx=15)
 
-word = tk.Text(root, height=1, width=15)
-word.grid(column = 1,row=3, padx = 15)
+    tk.Label(
+        root, text="Password:", bg="white"
+    ).grid(row=3, column=0, padx=15)
 
-login = tk.Button(root, text="Login")
-login.grid(column = 1, row = 4)
+    word = tk.Entry(root, width=20, show="*")
+    word.grid(row=3, column=1, padx=15)
 
-filler1 = tk.Label(root, text="", bg="white")
-filler1.grid(column = 1, row = 5)
-filler2 = tk.Label(root, text="Browse       books", bg="white", fg="white")
-filler2.grid(column = 2, row = 5, padx=10)
+    def login():
+        username = user.get().strip()
+        password = word.get()
+        word.delete(0, tk.END)
 
-browse = tk.Button(root, text="Browse Books")
-browse.grid(column = 0, row = 6, padx= 10, pady=10)
+        if not username or not password:
+            messagebox.showwarning(
+                "Missing Information",
+                "Enter your username and password."
+            )
+            return
 
-root.mainloop()
+        try:
+            account = authenticate_user(username, password, report_database_errors=True)
+        except AuthenticationUnavailable:
+            messagebox.showerror(
+                "Login Unavailable",
+                "Could not connect to the account database. Try again when it is available."
+            )
+            return
+
+        if account:
+            on_login(account)
+        else:
+            messagebox.showerror(
+                "Login Failed",
+                "Invalid username or password."
+            )
+
+    tk.Button(
+        root,
+        text="Login",
+        command=login,
+        width=15
+    ).grid(row=4, column=1, pady=15)
+
+    word.bind("<Return>", lambda event: login())

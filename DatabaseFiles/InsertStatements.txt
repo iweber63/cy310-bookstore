@@ -8,17 +8,18 @@ VALUES
 
 ('USER', 'NONE'); 
 
+-- Set unique local password hashes before using the seeded accounts.
 INSERT INTO Account (Username, Email, Password) 
 
 VALUES 
 
-('Test', 'test@email.com', 'testPass'), 
+('Test', 'test@email.com', '!disabled'),
 
-('John', 'john@outlook.com', 'I<3MyDog'), 
+('John', 'john@outlook.com', '!disabled'),
 
-('Sally', 'sally@gmail.com', 'ShellsSeaShells'), 
+('Sally', 'sally@gmail.com', '!disabled'),
 
-('Dave', 'dave@hotmail.com', 'evaD'); 
+('Dave', 'dave@hotmail.com', '!disabled');
 
 INSERT INTO Publisher (Name,Email,Phone,Address,City,Zip,State) 
 
